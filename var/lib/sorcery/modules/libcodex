@@ -628,14 +628,17 @@ codex_get_spell_section_name() {
 ##
 #---------------------------------------------------------------------
 codex_clear_current_spell()  {
+  local var
+
   unset GRIMOIRE SECTION SECTION_DIRECTORY SPELL  \
   SPELL_DIRECTORY SCRIPT_DIRECTORY SPELL_DESCRIPTION \
   VERSION SHORT UPDATED WEB_SITE ENTERED MAINTAINER \
   MD5 LICENSE BUILD_API SECURITY_PATCH PATCHLEVEL \
-  SLOT SUBSLOT SLOT_SPEC SPELL_INSTANCE SPELL_DISK_TAG \
-  $(compgen -v SOURCE|grep -E '^SOURCE[0-9]*(_URL)?$')
+  SLOT SUBSLOT SLOT_SPEC SPELL_INSTANCE SPELL_DISK_TAG
+  for var in ${!SOURCE*}; do
+    [[ $var =~ ^SOURCE[0-9]*(_URL)?$ ]] && unset "$var"
+  done
   slot_clear_axis_vars
-  # FIXME compgen depends on bash containing readline support
 }
 
 #---------------------------------------------------------------------
